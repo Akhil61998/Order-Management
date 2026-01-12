@@ -21,7 +21,7 @@ public class OrderService {
     public String createOrder(Order order , Authentication authentication){
 
         try {
-            if (!order.getProduct().equalsIgnoreCase("") && order.getProduct() != null) {
+            if (order.getProduct() != null && !order.getProduct().isBlank()) {
                 order.setUserEmail(authentication.getName());
                 order.setStatus("Created");
                 order.setCreatedAt(LocalDateTime.now());
