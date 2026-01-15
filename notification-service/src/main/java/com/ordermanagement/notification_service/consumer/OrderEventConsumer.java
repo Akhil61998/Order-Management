@@ -15,7 +15,7 @@ public class OrderEventConsumer {
 
     private final NotificationService notificationService;
 
-    @KafkaListener(topics = "order-created", groupId = "notification-group")
+    @KafkaListener(topics = "payment-events", groupId = "notification-group")
     public void consume(String message){
         try {
             ObjectMapper objectMapper = new ObjectMapper();
